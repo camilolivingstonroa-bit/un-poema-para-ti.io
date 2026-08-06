@@ -1,0 +1,593 @@
+/* ==========================
+   ESTILO GENERAL
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    background:
+    radial-gradient(circle at top,#182848,#090a0f 75%);
+
+    overflow-y:auto;
+    overflow-x:hidden;
+
+    min-height:100vh;
+
+    font-family:'Cormorant Garamond',serif;
+
+    color:white;
+
+}
+
+
+/* ==========================
+        CONTENEDOR
+========================== */
+
+/* ==========================
+        CONTENEDOR
+========================== */
+
+.contenedor{
+
+    position:relative;
+
+    width:90%;
+    max-width:850px;
+
+    margin:80px auto;
+
+    padding:45px;
+
+    text-align:center;
+
+    border-radius:25px;
+
+    background:rgba(0,0,0,.38);
+
+    backdrop-filter:blur(8px);
+
+    box-shadow:
+    0 0 40px rgba(255,255,255,.08);
+
+}
+
+
+/* ==========================
+          TITULO
+========================== */
+
+.titulo{
+
+    font-family:'Cinzel',serif;
+
+    font-size:3rem;
+
+    color:#ffd8d8;
+
+    letter-spacing:4px;
+
+    margin-bottom:15px;
+
+    animation:brillo 3s infinite;
+
+}
+
+@keyframes brillo{
+
+0%{
+text-shadow:0 0 10px #fff;
+}
+
+50%{
+text-shadow:
+0 0 25px pink,
+0 0 50px crimson;
+}
+
+100%{
+text-shadow:0 0 10px #fff;
+}
+
+}
+
+
+/* ==========================
+           ROSA
+========================== */
+
+.rosa{
+
+font-size:70px;
+
+margin:20px;
+
+animation:
+flotar 4s ease-in-out infinite;
+
+}
+
+@keyframes flotar{
+
+0%{
+transform:translateY(0px);
+}
+
+50%{
+transform:translateY(-15px);
+}
+
+100%{
+transform:translateY(0px);
+}
+
+}
+
+
+/* ==========================
+          POEMA
+========================== */
+
+#poema{
+
+font-size:30px;
+
+line-height:1.8;
+
+min-height:260px;
+
+white-space:pre-line;
+
+color:#fff8f5;
+
+text-shadow:0 0 12px black;
+
+}
+
+
+/* ==========================
+          BOTONES
+========================== */
+
+button{
+
+margin-top:25px;
+
+padding:15px 28px;
+
+border:none;
+
+border-radius:30px;
+
+font-size:18px;
+
+cursor:pointer;
+
+background:#d63384;
+
+color:white;
+
+transition:.35s;
+
+margin-left:10px;
+margin-right:10px;
+
+}
+
+button:hover{
+
+background:#ff4fa2;
+
+transform:scale(1.08);
+
+box-shadow:0 0 20px hotpink;
+
+}
+/* ==========================
+        ESTRELLAS
+========================== */
+
+#estrellas{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:
+      radial-gradient(white 1px, transparent 1px),
+      radial-gradient(white 1px, transparent 1px),
+      radial-gradient(white 1px, transparent 1px);
+    background-size:120px 120px, 180px 180px, 250px 250px;
+    background-position:0 0, 40px 60px, 130px 90px;
+    animation:parpadeo 6s linear infinite;
+    opacity:.7;
+}
+
+@keyframes parpadeo{
+    0%,100%{opacity:.5;}
+    50%{opacity:1;}
+}
+
+/* ==========================
+           NIEBLA
+========================== */
+
+#niebla{
+    position:fixed;
+    width:200%;
+    height:200%;
+    background:
+      radial-gradient(circle, rgba(255,255,255,.08) 0%, transparent 60%);
+    animation:moverNiebla 30s linear infinite;
+}
+
+@keyframes moverNiebla{
+    from{transform:translate(-10%,-10%);}
+    to{transform:translate(10%,10%);}
+}
+
+/* ==========================
+         CORAZONES
+========================== */
+
+#corazones::before,
+#corazones::after{
+    content:'❤ ❤ ❤ ❤ ❤ ❤ ❤ ❤ ❤';
+    position:absolute;
+    width:100%;
+    left:0;
+    color:rgba(255,120,160,.35);
+    font-size:26px;
+    animation:caer 12s linear infinite;
+}
+
+#corazones::after{
+    animation-delay:6s;
+}
+
+@keyframes caer{
+    from{
+        top:-10%;
+        transform:translateX(-5%);
+    }
+    to{
+        top:110%;
+        transform:translateX(5%);
+    }
+}
+
+/* ==========================
+            AVES
+========================== */
+
+.aves{
+    position:fixed;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+
+.ave{
+    position:absolute;
+    font-size:30px;
+    opacity:.9;
+}
+
+.ave1{
+    top:18%;
+    left:-10%;
+    animation:volar1 18s linear infinite;
+}
+
+.ave2{
+    top:42%;
+    right:-10%;
+    animation:volar2 22s linear infinite;
+}
+
+.ave3{
+    top:72%;
+    left:-10%;
+    animation:volar1 26s linear infinite;
+}
+
+@keyframes volar1{
+    from{transform:translateX(0) translateY(0);}
+    to{transform:translateX(120vw) translateY(-30px);}
+}
+
+@keyframes volar2{
+    from{transform:translateX(0) translateY(0);}
+    to{transform:translateX(-120vw) translateY(20px);}
+}
+
+/* ==========================
+       RESPONSIVE CELULAR
+========================== */
+
+@media(max-width:600px){
+
+    .contenedor{
+        padding:28px;
+    }
+
+    .titulo{
+        font-size:2rem;
+        letter-spacing:2px;
+    }
+
+    #poema{
+        font-size:22px;
+        min-height:220px;
+    }
+
+    button{
+        width:100%;
+        margin:10px 0 0 0;
+        font-size:16px;
+    }
+
+    .rosa{
+        font-size:54px;
+    }
+
+    .ave{
+        font-size:24px;
+    }
+}/*=========================
+        ESTRELLAS
+=========================*/
+
+#estrellas{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+pointer-events:none;
+overflow:hidden;
+}
+
+.estrella{
+position:absolute;
+background:white;
+border-radius:50%;
+animation:parpadear infinite;
+}
+
+@keyframes parpadear{
+
+0%{
+opacity:.2;
+transform:scale(.5);
+}
+
+50%{
+opacity:1;
+transform:scale(1.5);
+}
+
+100%{
+opacity:.2;
+transform:scale(.5);
+}
+
+}
+
+/*=========================
+        CORAZONES
+=========================*/
+
+#corazones{
+
+position:fixed;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+
+}
+
+.corazon{
+
+position:absolute;
+bottom:-50px;
+
+color:#ff6b9f;
+
+animation:subir linear forwards;
+
+filter:drop-shadow(0 0 10px hotpink);
+
+}
+
+@keyframes subir{
+
+0%{
+
+transform:
+translateY(0)
+rotate(0deg);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:
+translateY(-120vh)
+rotate(360deg);
+
+opacity:0;
+
+}
+
+}
+
+/*=========================
+        NIEBLA
+=========================*/
+
+#niebla{
+
+position:fixed;
+
+width:200%;
+height:100%;
+
+background:
+linear-gradient(
+90deg,
+transparent,
+rgba(255,255,255,.05),
+transparent
+);
+
+animation:niebla 25s linear infinite;
+
+pointer-events:none;
+
+}
+
+@keyframes niebla{
+
+0%{
+
+transform:translateX(-50%);
+
+}
+
+100%{
+
+transform:translateX(0);
+
+}
+
+}
+
+
+/*=========================
+      RESPONSIVE
+=========================*/
+
+@media(max-width:768px){
+
+.titulo{
+
+font-size:2rem;
+
+}
+
+#poema{
+
+font-size:22px;
+
+}
+
+button{
+
+width:100%;
+margin-top:15px;
+
+}
+
+.contenedor{
+
+padding:25px;
+
+}
+
+}
+/*=========================
+            LUNA
+=========================*/
+
+.luna{
+
+    position:fixed;
+
+    top:50px;
+    right:80px;
+
+    width:140px;
+    height:140px;
+
+    border-radius:50%;
+
+    background:radial-gradient(circle at 35% 35%,
+    #ffffff,
+    #ececec,
+    #d8d8d8);
+
+    box-shadow:
+    0 0 30px rgba(255,255,255,.9),
+    0 0 60px rgba(255,255,255,.6),
+    0 0 120px rgba(255,255,255,.3);
+
+    animation:lunaFlotar 6s ease-in-out infinite;
+
+    z-index:1;
+
+}
+
+/* Cráteres */
+
+.luna::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:20px;
+    height:20px;
+
+    background:#cfcfcf;
+
+    border-radius:50%;
+
+    top:35px;
+    left:35px;
+
+    opacity:.5;
+
+}
+
+.luna::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:15px;
+    height:15px;
+
+    background:#cfcfcf;
+
+    border-radius:50%;
+
+    bottom:30px;
+    right:40px;
+
+    opacity:.4;
+
+}
+
+@keyframes lunaFlotar{
+
+0%{
+transform:translateY(0px);
+}
+
+50%{
+transform:translateY(-8px);
+}
+
+100%{
+transform:translateY(0px);
+}
+
+}
